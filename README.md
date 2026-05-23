@@ -1,52 +1,20 @@
-# 👨‍💻 Portfolio di Kekko Coppola
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-Benvenuto nel repository del mio portfolio personale! Questo progetto ospita il mio sito web professionale, dove mostro i miei lavori, le mie competenze e le informazioni di contatto.
+# Run and deploy your AI Studio app
 
-🔗 **Live Demo:** [https://kekkocoppola.github.io](https://kekkocoppola.github.io)
+This contains everything you need to run your app locally.
 
-![GitHub Pages Status](https://img.shields.io/github/deployments/kekkocoppola/kekkocoppola.github.io/github-pages?label=GitHub%20Pages&style=flat-square)
-![License](https://img.shields.io/github/license/kekkocoppola/kekkocoppola.github.io?style=flat-square)
+View your app in AI Studio: https://ai.studio/apps/4fdf0ae8-5020-42bf-930d-7e778d35fabc
 
----
+## Run Locally
 
-## 📌 Su di me
-
-Ciao! Sono **Un Full Stack Developer** con la passione per **le web app e l'ia**.
-Questo portfolio è stato costruito per raccogliere i miei progetti migliori e dimostrare le mie capacità nello sviluppo web.
-
-### 🚀 Cosa troverai qui:
-- Una panoramica delle mie **skill tecniche**.
-- Una vetrina dei miei **progetti** più recenti.
-- I miei contatti e link ai social.
-
----
-
-## 🛠️ Tecnologie Utilizzate
-
-Questo portfolio è costruito utilizzando le seguenti tecnologie:
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
----
-
-## 📂 Struttura del Progetto
-
-```text
-kekkocoppola.github.io/
-├── assets/           # Immagini
-├── style/            # Fogli di stile
-├── README.md/        # Documentazione
-└── index.html/       # Pagina Principale
-```
-## 📬 Contatti
-
-Se vuoi discutere di un progetto o semplicemente salutarmi, sentiti libero di contattarmi!
-*   📩 **Email**: francescocoppola877@gmail.com | francescocoppolaa@pec.it
-*   👜 **LinkedIn**: [Link](https://www.linkedin.com/in/francesco-coppola-402418359/) 
-*   💻 **GitHub**: [Kekko Coppola](https://github.com/KekkoCoppola)
+**Prerequisites:**  Node.js
 
 
-<p align="center">
-Realizzato con ❤️ da <strong>Kekko Coppola</strong>
-</p>
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

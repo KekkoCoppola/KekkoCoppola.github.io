@@ -1,0 +1,6 @@
+{
+  "name": "Jack - 3D Creator Portfolio",
+  "description": "A high-fidelity 3D creator portfolio landing page with rich Framer Motion animations, magnetic hover effects, sticky stack cards, character-driven scroll reveal text, and a custom Kanit font dark theme.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
