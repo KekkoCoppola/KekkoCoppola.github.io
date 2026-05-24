@@ -2,11 +2,11 @@ import React, { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 
 const imagesRow1 = [
-  "assets/TecnoDeposit/Sito.gif",
-  "assets/Italicious/Sito.gif",
-  "assets/Bouncical/SitoQuadrato.gif",
-  "assets/ZenPlanner/SitoQuadrato.gif",
-  "assets/DealHunter/Sito.gif",
+  "assets/TecnoDeposit/Sito_marquee.webp",
+  "assets/Italicious/Sito_marquee.webp",
+  "assets/Bouncical/SitoQuadrato_marquee.webp",
+  "assets/ZenPlanner/SitoQuadrato_marquee.webp",
+  "assets/DealHunter/Sito_marquee.webp",
   "assets/Cloto/Sito.png",
   "assets/Sintonia/SitoQuadrato.png"
 ];
@@ -14,11 +14,11 @@ const imagesRow1 = [
 const imagesRow2 = [
   "assets/Sintonia/SitoQuadrato.png",
   "assets/Cloto/Sito.png",
-  "assets/DealHunter/Sito.gif",
-  "assets/ZenPlanner/SitoQuadrato.gif",
-  "assets/Bouncical/SitoQuadrato.gif",
-  "assets/Italicious/Sito.gif",
-  "assets/TecnoDeposit/Sito.gif"
+  "assets/DealHunter/Sito_marquee.webp",
+  "assets/ZenPlanner/SitoQuadrato_marquee.webp",
+  "assets/Bouncical/SitoQuadrato_marquee.webp",
+  "assets/Italicious/Sito_marquee.webp",
+  "assets/TecnoDeposit/Sito_marquee.webp"
 ];
 
 const isVideoFile = (url: string) => {
@@ -28,6 +28,11 @@ const isVideoFile = (url: string) => {
 const MarqueeMedia = React.memo(({ src, className }: { src: string; className: string }) => {
   const isVideo = isVideoFile(src);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isLoaded, setIsLoaded] = React.useState(false);
+
+  useEffect(() => {
+    setIsLoaded(false);
+  }, [src]);
 
   useEffect(() => {
     if (isVideo && videoRef.current) {
@@ -37,10 +42,37 @@ const MarqueeMedia = React.memo(({ src, className }: { src: string; className: s
     }
   }, [isVideo, src]);
 
-  if (isVideo) {
-    return <video ref={videoRef} src={src} autoPlay loop muted playsInline className={className} />;
-  }
-  return <img src={src} loading="lazy" alt="" className={className} />;
+  const handleLoaded = () => {
+    setIsLoaded(true);
+  };
+
+  return (
+    <div className={`relative ${className} overflow-hidden flex items-center justify-center`}>
+      {!isLoaded && (
+        <div className="absolute inset-0 w-full h-full shimmer-bg rounded-[inherit] z-10" />
+      )}
+      {isVideo ? (
+        <video
+          ref={videoRef}
+          src={src}
+          autoPlay
+          loop
+          muted
+          playsInline
+          onLoadedData={handleLoaded}
+          className={`w-full h-full object-cover transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+        />
+      ) : (
+        <img
+          src={src}
+          loading="lazy"
+          alt=""
+          onLoad={handleLoaded}
+          className={`w-full h-full object-cover transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+        />
+      )}
+    </div>
+  );
 });
 
 MarqueeMedia.displayName = 'MarqueeMedia';

@@ -12,8 +12,8 @@ const projects = [
     link: "https://tecnodeposit.it",
     images: {
       left1: "assets/TecnoDeposit/TecnoDepositLogo.png",
-      left2: "assets/TecnoDeposit/Mobile.gif",
-      right: "assets/TecnoDeposit/SitoQuadrato.gif",
+      left2: "assets/TecnoDeposit/Mobile.mp4",
+      right: "assets/TecnoDeposit/SitoQuadrato.mp4",
     }
   },
   {
@@ -38,8 +38,8 @@ const projects = [
     link: "https://kekkocoppola.github.io/Italicious/",
     images: {
       left1: "assets/Italicious/ItaliciousLogo.png",
-      left2: "assets/Italicious/Mobile.gif",
-      right: "assets/Italicious/SitoQuadrato.gif",
+      left2: "assets/Italicious/Mobile.mp4",
+      right: "assets/Italicious/SitoQuadrato.mp4",
     }
   },
   {
@@ -64,8 +64,8 @@ const projects = [
     link: "https://kekkocoppola.github.io/DealHunter/",
     images: {
       left1: "assets/DealHunter/DealHunter.png",
-      left2: "assets/DealHunter/Mobile.gif",
-      right: "assets/DealHunter/Sito.gif"
+      left2: "assets/DealHunter/Mobile.mp4",
+      right: "assets/DealHunter/Sito.mp4"
     }
   },
   {
@@ -90,8 +90,21 @@ const projects = [
     link: "https://kekkocoppola.github.io/ZenPlanner/",
     images: {
       left1: "assets/ZenPlanner/ZenPlannerLogo.png",
-      left2: "assets/ZenPlanner/Mobile.gif",
-      right: "assets/ZenPlanner/SitoQuadrato.gif"
+      left2: "assets/ZenPlanner/Mobile.mp4",
+      right: "assets/ZenPlanner/SitoQuadrato.mp4"
+    }
+  },
+  {
+    num: "08",
+    cat: "(Personale)",
+    name: "Bouncical",
+    desc: "Ho tradotto la fisica in musica: Bouncical è il mio sandbox ipnotico dove ogni geometria che disegni diventa uno strumento e ogni rimbalzo di sfera genera una nota ASMR.",
+    github: "https://github.com/KekkoCoppola/Bouncical",
+    link: "https://kekkocoppola.github.io/Bouncical",
+    images: {
+      left1: "assets/Bouncical/logo.png",
+      left2: "assets/Bouncical/Mobile.mp4",
+      right: "assets/Bouncical/SitoQuadrato.mp4"
     }
   }
 ];
@@ -113,35 +126,89 @@ const isVideoFile = (url: string) => {
 const MediaElement = ({ src, className, ...props }: { src: string; className: string;[key: string]: any }) => {
   const isVideo = isVideoFile(src);
   const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [isLoaded, setIsLoaded] = React.useState(false);
+  const [isVisible, setIsVisible] = React.useState(false);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    setIsLoaded(false);
+  }, [src]);
+
+  React.useEffect(() => {
+    if (!isVideo) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      {
+        rootMargin: '150px', // Pre-load slightly before it scrolls into view
+        threshold: 0.05
+      }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [isVideo, src]);
 
   React.useEffect(() => {
     if (isVideo && videoRef.current) {
       videoRef.current.muted = true;
       videoRef.current.defaultMuted = true;
-      videoRef.current.play().catch(err => {
-        console.warn("Autoplay was prevented:", err);
-      });
+      
+      if (isVisible) {
+        videoRef.current.play().catch(err => {
+          console.warn("Autoplay was prevented:", err);
+        });
+      } else {
+        videoRef.current.pause();
+      }
     }
-  }, [isVideo, src]);
+  }, [isVideo, isVisible, src]);
 
-  if (isVideo) {
-    return (
-      <video
-        ref={videoRef}
-        src={src}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className={className}
-        {...props}
-      />
-    );
-  }
-  return <img src={src} loading="lazy" alt="" className={className} {...props} />;
+  const handleLoaded = () => {
+    setIsLoaded(true);
+  };
+
+  const posterPath = isVideo ? src.replace(/\.(mp4|webm|ogg)$/i, '.png') : undefined;
+
+  return (
+    <div ref={containerRef} className="relative w-full h-full rounded-[inherit] overflow-hidden flex items-center justify-center">
+      {!isLoaded && (
+        <div className="absolute inset-0 w-full h-full shimmer-bg rounded-[inherit] z-10" />
+      )}
+      {isVideo ? (
+        <video
+          ref={videoRef}
+          src={src}
+          poster={posterPath}
+          loop
+          muted
+          playsInline
+          onLoadedData={handleLoaded}
+          className={`${className} transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+          {...props}
+        />
+      ) : (
+        <img
+          src={src}
+          loading="lazy"
+          alt=""
+          onLoad={handleLoaded}
+          className={`${className} transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+          {...props}
+        />
+      )}
+    </div>
+  );
 };
 
-function ProjectCard({ project, index, totalCards, scrollYProgress }: { project: Project, index: number, totalCards: number, scrollYProgress: MotionValue<number> }) {
+function ProjectCard({ project, index, totalCards, scrollYProgress }: { project: Project, index: number, totalCards: number, scrollYProgress: MotionValue<number>, key?: React.Key }) {
   const targetScale = 1 - (totalCards - 1 - index) * 0.03;
   const scale = useTransform(scrollYProgress, [index * (1 / totalCards), 1], [1, targetScale]);
 
@@ -203,7 +270,7 @@ export default function ProjectsSection() {
         Project
       </h2>
 
-      <div className="w-full relative px-0 flex flex-col gap-0 md:-mt-10 pb-[60vh] sm:pb-[80vh]">
+      <div className="w-full relative px-0 flex flex-col gap-0 md:-mt-10 pb-[20vh] sm:pb-[25vh]">
         {projects.map((project, i) => (
           <ProjectCard
             key={i}

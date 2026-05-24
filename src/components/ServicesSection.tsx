@@ -2,18 +2,18 @@ import React from 'react';
 import FadeIn from './animations/FadeIn';
 
 const services = [
-  { num: "01", name: "3D Modeling", desc: "Creation of detailed objects, characters, or environments tailored to specific client needs, ideal for games, products, and visualizations." },
-  { num: "02", name: "Rendering", desc: "High-quality, photorealistic renders that showcase designs with custom lighting, textures, and materials to bring concepts to life." },
-  { num: "03", name: "Motion Design", desc: "Dynamic animations and motion graphics that add energy and storytelling to brands, products, and digital experiences." },
-  { num: "04", name: "Branding", desc: "Crafting cohesive visual identities — from logos to full brand systems — that communicate a clear and memorable presence." },
-  { num: "05", name: "Web Design", desc: "Designing clean, modern, and conversion-focused websites with attention to layout, typography, and user experience." }
+  { num: "01", name: "Full-Stack Web Development", desc: "Progettazione e sviluppo di ecosistemi web completi ed enterprise, dalla logica di backend all'interfaccia utente, utilizzando tecnologie moderne come Java, Jakarta EE, React, Node.js e TypeScript." },
+  { num: "02", name: "AI & Machine Learning Implementation", desc: "Sviluppo e implementazione di modelli predittivi e prototipi intelligenti in Python, dall'analisi dei dati all'ottimizzazione di processi complessi tramite architetture neuro-simboliche." },
+  { num: "03", name: "Linux System Administration & Self-Hosting", desc: "Configurazione, manutenzione e gestione dell'infrastruttura server in ambiente Linux Ubuntu, garantendo il deployment continuo e la disponibilità delle applicazioni in produzione." },
+  { num: "04", name: "IoT & Hardware Reverse Engineering", desc: "Analisi di sistemi hardware esistenti e sviluppo di soluzioni IoT su misura per trasformare e connettere dispositivi tradizionali in sistemi smart e integrati." },
+  { num: "05", name: "Software Engineering & Project Management", desc: "Gestione dell'intero ciclo di vita del software, dall'analisi dei requisiti tecnici e pianificazione dell'architettura fino al coordinamento di progetti digitali complessi, orientati al risultato aziendale." }
 ];
 
 export default function ServicesSection() {
   return (
     <section id="services" className="bg-[#FFFFFF] text-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32 w-full relative z-20">
       <h2 className="font-black uppercase text-center text-[clamp(3rem,12vw,160px)] mb-16 sm:mb-20 md:mb-28">
-        Services
+        Servizi
       </h2>
 
       <div className="max-w-5xl mx-auto flex flex-col">

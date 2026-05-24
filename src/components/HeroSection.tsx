@@ -7,13 +7,19 @@ export default function HeroSection() {
   return (
     <section className="h-screen flex flex-col overflow-x-clip relative">
       <FadeIn delay={0} y={-20} as="nav" className="flex justify-between px-6 md:px-10 pt-6 md:pt-8 w-full z-20 relative">
-        {["About", "Studi", "Projects", "Games", "Contact"].map((link) => (
+        {[
+          { name: "Chi Sono", id: "about" },
+          { name: "Studi", id: "studi" },
+          { name: "Servizi", id: "services" },
+          { name: "Progetti", id: "projects" },
+          { name: "Contatti", id: "contact" }
+        ].map((link) => (
           <a
-            key={link}
-            href={`#${link.toLowerCase()}`}
+            key={link.id}
+            href={`#${link.id}`}
             className="text-[#D7E2EA] font-medium uppercase tracking-widest text-sm md:text-lg lg:text-[1.4rem] hover:opacity-70 transition-opacity duration-200"
           >
-            {link}
+            {link.name}
           </a>
         ))}
       </FadeIn>

@@ -4,8 +4,8 @@ import AboutSection from './components/AboutSection';
 import EducationSection from './components/EducationSection';
 import ServicesSection from './components/ServicesSection';
 import ProjectsSection from './components/ProjectsSection';
-import GamesSection from './components/GamesSection';
 import ContactSection from './components/ContactSection';
+import ScrollToTop from './components/ui/ScrollToTop';
 
 export default function App() {
   return (
@@ -16,8 +16,8 @@ export default function App() {
       <EducationSection />
       <ServicesSection />
       <ProjectsSection />
-      <GamesSection />
       <ContactSection />
+      <ScrollToTop />
     </main>
   );
 }
