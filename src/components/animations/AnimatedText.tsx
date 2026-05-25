@@ -1,9 +1,32 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform, MotionValue } from 'motion/react';
 
 interface AnimatedTextProps {
   text: string;
   className?: string;
+}
+
+interface AnimatedCharProps {
+  char: string;
+  scrollYProgress: MotionValue<number>;
+  start: number;
+  end: number;
+}
+
+function AnimatedChar({ char, scrollYProgress, start, end }: AnimatedCharProps) {
+  const opacity = useTransform(scrollYProgress, [start, end], [0.2, 1]);
+
+  return (
+    <span className="relative inline-block">
+      <span className="invisible">{char}</span>
+      <motion.span
+        style={{ opacity }}
+        className="absolute left-0 top-0"
+      >
+        {char}
+      </motion.span>
+    </span>
+  );
 }
 
 export default function AnimatedText({ text, className = '' }: AnimatedTextProps) {
@@ -25,20 +48,16 @@ export default function AnimatedText({ text, className = '' }: AnimatedTextProps
             {word.split('').map((char, cIdx) => {
               const start = charIndex / totalChars;
               const end = start + (1 / totalChars);
-              // eslint-disable-next-line react-hooks/rules-of-hooks
-              const opacity = useTransform(scrollYProgress, [start, end], [0.2, 1]);
               charIndex++;
 
               return (
-                <span key={`char-${wIdx}-${cIdx}`} className="relative inline-block">
-                  <span className="invisible">{char}</span>
-                  <motion.span
-                    style={{ opacity }}
-                    className="absolute left-0 top-0"
-                  >
-                    {char}
-                  </motion.span>
-                </span>
+                <AnimatedChar
+                  key={`char-${wIdx}-${cIdx}`}
+                  char={char}
+                  scrollYProgress={scrollYProgress}
+                  start={start}
+                  end={end}
+                />
               );
             })}
           </span>
@@ -58,3 +77,4 @@ export default function AnimatedText({ text, className = '' }: AnimatedTextProps
     </p>
   );
 }
+

@@ -1,5 +1,5 @@
 import React from 'react';
-import FadeIn from './animations/FadeIn';
+import FadeIn from '../animations/FadeIn';
 
 export default function ContactSection() {
   return (

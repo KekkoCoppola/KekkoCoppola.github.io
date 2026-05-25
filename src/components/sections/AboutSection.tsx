@@ -1,7 +1,7 @@
 import React from 'react';
-import FadeIn from './animations/FadeIn';
-import AnimatedText from './animations/AnimatedText';
-import ContactButton from './ui/ContactButton';
+import FadeIn from '../animations/FadeIn';
+import AnimatedText from '../animations/AnimatedText';
+import ContactButton from '../ui/ContactButton';
 
 export default function AboutSection() {
   return (

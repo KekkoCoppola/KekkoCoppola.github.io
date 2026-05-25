@@ -1,13 +1,6 @@
 import React from 'react';
-import FadeIn from './animations/FadeIn';
-
-const services = [
-  { num: "01", name: "Full-Stack Web Development", desc: "Progettazione e sviluppo di ecosistemi web completi ed enterprise, dalla logica di backend all'interfaccia utente, utilizzando tecnologie moderne come Java, Jakarta EE, React, Node.js e TypeScript." },
-  { num: "02", name: "AI & Machine Learning Implementation", desc: "Sviluppo e implementazione di modelli predittivi e prototipi intelligenti in Python, dall'analisi dei dati all'ottimizzazione di processi complessi tramite architetture neuro-simboliche." },
-  { num: "03", name: "Linux System Administration & Self-Hosting", desc: "Configurazione, manutenzione e gestione dell'infrastruttura server in ambiente Linux Ubuntu, garantendo il deployment continuo e la disponibilità delle applicazioni in produzione." },
-  { num: "04", name: "IoT & Hardware Reverse Engineering", desc: "Analisi di sistemi hardware esistenti e sviluppo di soluzioni IoT su misura per trasformare e connettere dispositivi tradizionali in sistemi smart e integrati." },
-  { num: "05", name: "Software Engineering & Project Management", desc: "Gestione dell'intero ciclo di vita del software, dall'analisi dei requisiti tecnici e pianificazione dell'architettura fino al coordinamento di progetti digitali complessi, orientati al risultato aziendale." }
-];
+import FadeIn from '../animations/FadeIn';
+import { services } from '../../data/portfolioData';
 
 export default function ServicesSection() {
   return (

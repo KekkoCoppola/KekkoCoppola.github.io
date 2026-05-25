@@ -1,21 +1,6 @@
 import React from 'react';
-import FadeIn from './animations/FadeIn';
-
-const educationData = [
-  {
-    year: "2023 - Presente",
-    school: "Università degli Studi di Salerno",
-    degree: "Laurea Triennale in Informatica",
-    desc: "Studio approfondito di algoritmi, strutture dati, progettazione software, basi di dati e sviluppo web, con focus su tecnologie moderne e programmazione orientata agli oggetti."
-  },
-  {
-    year: "2018 - 2023",
-    school: "ITIS Ettore Majorana",
-    degree: "Diploma in Informatica e Telecomunicazioni - Spec. Telecomunicazioni",
-    desc: "Studio approfondito di architetture di rete, programmazione di sistemi, protocolli di comunicazione e gestione della sicurezza informatica.",
-    grade: "100/100"
-  }
-];
+import FadeIn from '../animations/FadeIn';
+import { educationData } from '../../data/portfolioData';
 
 export default function EducationSection() {
   return (

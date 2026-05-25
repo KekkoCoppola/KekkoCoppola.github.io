@@ -1,10 +1,10 @@
-import HeroSection from './components/HeroSection';
-import MarqueeSection from './components/MarqueeSection';
-import AboutSection from './components/AboutSection';
-import EducationSection from './components/EducationSection';
-import ServicesSection from './components/ServicesSection';
-import ProjectsSection from './components/ProjectsSection';
-import ContactSection from './components/ContactSection';
+import HeroSection from './components/sections/HeroSection';
+import MarqueeSection from './components/sections/MarqueeSection';
+import AboutSection from './components/sections/AboutSection';
+import EducationSection from './components/sections/EducationSection';
+import ServicesSection from './components/sections/ServicesSection';
+import ProjectsSection from './components/sections/ProjectsSection';
+import ContactSection from './components/sections/ContactSection';
 import ScrollToTop from './components/ui/ScrollToTop';
 
 export default function App() {

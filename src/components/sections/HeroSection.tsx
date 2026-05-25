@@ -1,12 +1,12 @@
 import React from 'react';
-import FadeIn from './animations/FadeIn';
-import Magnet from './animations/Magnet';
-import ContactButton from './ui/ContactButton';
+import FadeIn from '../animations/FadeIn';
+import Magnet from '../animations/Magnet';
+import ContactButton from '../ui/ContactButton';
 
 export default function HeroSection() {
   return (
     <section className="h-screen flex flex-col overflow-x-clip relative">
-      <FadeIn delay={0} y={-20} as="nav" className="flex justify-between px-6 md:px-10 pt-6 md:pt-8 w-full z-20 relative">
+      <FadeIn delay={0} y={-20} as="nav" className="flex justify-center items-center gap-4 sm:gap-6 md:gap-10 lg:gap-14 px-6 pt-6 md:pt-8 w-full z-20 relative">
         {[
           { name: "Chi Sono", id: "about" },
           { name: "Studi", id: "studi" },
@@ -17,9 +17,10 @@ export default function HeroSection() {
           <a
             key={link.id}
             href={`#${link.id}`}
-            className="text-[#D7E2EA] font-medium uppercase tracking-widest text-sm md:text-lg lg:text-[1.4rem] hover:opacity-70 transition-opacity duration-200"
+            className="text-[#D7E2EA] font-semibold uppercase tracking-[0.16em] text-xs sm:text-sm md:text-[15px] lg:text-[1.1rem] hover:text-white transition-colors duration-300 relative group py-2 cursor-pointer"
           >
             {link.name}
+            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gradient-to-r from-[#B600A8] to-[#7621B0] transition-all duration-300 group-hover:w-full"></span>
           </a>
         ))}
       </FadeIn>
@@ -63,3 +64,4 @@ export default function HeroSection() {
     </section>
   );
 }
+
