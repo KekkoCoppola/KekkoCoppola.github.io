@@ -177,3 +177,41 @@ export const services: Service[] = [
   },
 
 ];
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  badge: string;
+  /**
+   * URL esterno (es. Credly) oppure percorso relativo a un PDF in public/
+   * (es. "badges/mia-cert.pdf"). I PDF vengono aperti direttamente nel browser.
+   */
+  link?: string;
+}
+
+export const certifications: Certification[] = [
+  {
+    name: "Google AI Professional Certificate",
+    issuer: "Google",
+    badge: "badges/google-ai-professional-certificate.png",
+    link: "https://www.credly.com/badges/40f0da5e-cdf0-4eb8-88d7-a7d744eb1560/public_url"
+  },
+  {
+    name: "Develop AI-powered Prototypes in Google AI Studio",
+    issuer: "Google Cloud",
+    badge: "badges/Develop-Ai-powered-prototypes-in-google-ai-studio.png",
+    link: "https://www.skills.google/public_profiles/90a3c579-7495-49db-a573-89e97664b31f/badges/24308861"
+  },
+  {
+    name: "Cloud Code in Action",
+    issuer: "Anthropic",
+    badge: "badges/ClaudeCodeInAction.png",
+    link: "https://verify.skilljar.com/c/8otexij7vgpb"
+  },
+  {
+    name: "Google Challenge Campania 2026",
+    issuer: "Google for Education",
+    badge: "badges/GoogleChallenge.png",
+    link: "badges/googleChallengeCampania2026.pdf"
+  }
+];

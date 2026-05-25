@@ -41,6 +41,7 @@ Questo portfolio è costruito utilizzando le seguenti tecnologie:
 kekkocoppola.github.io/
 ├── public/                 # Asset statici (immagini, video)
 │   ├── assets/             # Risorse grafiche e media dei progetti
+│   ├── badges/             # Badge e certificazioni digitali
 │   └── avatar.png          # Avatar principale
 ├── src/                    # Codice sorgente dell'applicazione
 │   ├── components/         # Componenti React
