@@ -11,7 +11,7 @@ Benvenuto nel repository del mio portfolio personale! Questo progetto ospita il 
 
 ## 📌 Su di me
 
-Ciao! Sono **Un Full Stack Developer** con la passione per **le web app e l'ia**.
+Ciao! Sono **Un Full Stack Developer | Software Engineer** con la passione per **le web app e l'ia**.
 Questo portfolio è stato costruito per raccogliere i miei progetti migliori e dimostrare le mie capacità nello sviluppo web.
 
 ### 🚀 Cosa troverai qui:
@@ -39,14 +39,16 @@ Questo portfolio è costruito utilizzando le seguenti tecnologie:
 
 ```text
 kekkocoppola.github.io/
-├── public/                 # Asset statici (immagini, video, gif)
-│   ├── assets/             # Screen dei progetti e risorse grafiche
-│   └── avatar...
+├── public/                 # Asset statici (immagini, video)
+│   ├── assets/             # Risorse grafiche e media dei progetti
+│   └── avatar.png          # Avatar principale
 ├── src/                    # Codice sorgente dell'applicazione
 │   ├── components/         # Componenti React
-│   │   ├── animations/     # Componenti per le animazioni (Magnet, FadeIn, ecc.)
-│   │   ├── ui/             # Elementi UI riutilizzabili (pulsanti, ecc.)
-│   │   └── ...             # Sezioni del sito (HeroSection, AboutSection, ecc.)
+│   │   ├── animations/     # Componenti per le animazioni (Magnet, FadeIn, AnimatedText)
+│   │   ├── sections/       # Sezioni della Landing Page (Hero, About, Projects, ecc.)
+│   │   └── ui/             # Elementi UI atomici riutilizzabili (pulsanti, scroll-to-top)
+│   ├── data/               # Dati statici strutturati
+│   │   └── portfolioData.ts # Modulo contenente i dati di progetti, studi e servizi
 │   ├── App.tsx             # Componente root principale
 │   ├── index.css           # Stili globali (Tailwind CSS 4)
 │   └── main.tsx            # Entry point dell'applicazione React

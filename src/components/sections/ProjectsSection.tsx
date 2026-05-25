@@ -44,7 +44,7 @@ const MediaElement = ({ src, className, ...props }: { src: string; className: st
     if (isVideo && videoRef.current) {
       videoRef.current.muted = true;
       videoRef.current.defaultMuted = true;
-      
+
       if (isVisible) {
         videoRef.current.play().catch(err => {
           console.warn("Autoplay was prevented:", err);
@@ -151,7 +151,7 @@ export default function ProjectsSection() {
   return (
     <section id="projects" ref={container} className="bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 z-30 relative pb-20 sm:pb-32 w-full pt-16 sm:pt-20">
       <h2 className="hero-heading font-black uppercase text-center text-[clamp(3rem,12vw,160px)] mb-10 sm:mb-16">
-        Project
+        Progetti
       </h2>
 
       <div className="w-full relative px-0 flex flex-col gap-0 md:-mt-10 pb-[20vh] sm:pb-[25vh]">

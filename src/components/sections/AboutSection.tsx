@@ -43,7 +43,7 @@ export default function AboutSection() {
       {/* Content */}
       <FadeIn delay={0} y={40} className="mb-10 sm:mb-14 md:mb-16 z-10 text-center mt-8">
         <h2 className="hero-heading font-black uppercase leading-none tracking-tight text-[clamp(3rem,12vw,160px)]">
-          Riguardo Me
+          Chi Sono
         </h2>
       </FadeIn>
 
