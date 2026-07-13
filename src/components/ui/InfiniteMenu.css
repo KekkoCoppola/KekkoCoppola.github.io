@@ -204,6 +204,15 @@
     transform: translateX(-50%);
   }
 
+  /* Button at sphere's lower edge — same visual spot as on large screens */
+  .action-button.active {
+    bottom: 38%;
+  }
+
+  .action-button.inactive {
+    bottom: -80px;
+  }
+
   /* Push tutorial to very bottom on mobile so it doesn't clash */
   .drag-tutorial {
     bottom: 0.5em;
