@@ -17,7 +17,7 @@ export const projects: Project[] = [
     num: "01",
     cat: "(Cliente)",
     name: "TecnoDeposit",
-    desc: "La fine dei fogli di calcolo infiniti. Un ecosistema web che trasforma la gestione dei materiali in un'esperienza fluida, veloce e a prova di errore.",
+    desc: "Il tuo magazzino digitale.",
     github: "https://github.com/KekkoCoppola/TecnoDeposit-Preview",
     link: "https://tecnodeposit.it",
     images: {
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     num: "02",
     cat: "(Universitario)",
     name: "Sintonia",
-    desc: "Trasformiamo la cura psicologica da reattiva a predittiva, usando algoritmi intelligenti e supporto continuo per non lasciare mai solo chi ha chiesto aiuto.",
+    desc: "La mente trova pace, un passo alla volta.",
     github: "https://github.com/KekkoCoppola/SINTONIA",
     link: "https://sintonia-app.netlify.app/",
     images: {
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     num: "03",
     cat: "(Universitario)",
     name: "Italicious",
-    desc: "Portiamo l'Italia più autentica nel futuro digitale: una piattaforma e-commerce dove ogni prodotto racconta una storia di tradizione, eccellenza e passione.",
+    desc: "Portiamo l'Italia più autentica nel futuro digitale.",
     github: "https://github.com/KekkoCoppola/Italicious",
     link: "https://kekkocoppola.github.io/Italicious/",
     images: {
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     num: "04",
     cat: "(Personale)",
     name: "Cloto AI",
-    desc: "Il tuo futuro professionale è un filo prezioso: ho creato Cloto, l'assistente AI ispirato alla mitologia greca che tesse le deine esperienze per trasformarle nel CV perfetto.",
+    desc: "Il tuo futuro professionale è un filo prezioso, tessilo con Cloto.",
     github: "https://github.com/KekkoCoppola/Cloto",
     link: "https://github.com/KekkoCoppola/Cloto/",
     images: {
@@ -69,7 +69,7 @@ export const projects: Project[] = [
     num: "05",
     cat: "(Universitario)",
     name: "DealHunter",
-    desc: "Un algoritmo predittivo nato per dominare il mercato dell'usato tech: calcola il valore reale di qualsiasi smartphone e mappa i trend di prezzo per massimizzare il tuo guadagno.",
+    desc: "Il tuo assistente di compravendita sull'usato tech.",
     github: "https://github.com/KekkoCoppola/DealHunter",
     link: "https://kekkocoppola.github.io/DealHunter/",
     images: {
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     num: "06",
     cat: "(Personale)",
     name: "SmartPanda",
-    desc: "Sto hackerando e digitalizzando una vecchia Panda per renderla completamente connessa. Un'avventura open-source in corso d'opera per portare il futuro nell'abitacolo di ieri.",
+    desc: "Chi ha detto che una panda non può essere smart?",
     github: "https://github.com/KekkoCoppola/SmartPanda",
     link: "https://github.com/KekkoCoppola/SmartPanda",
     images: {
@@ -95,7 +95,7 @@ export const projects: Project[] = [
     num: "07",
     cat: "(Universitario)",
     name: "ZenPlanner AI",
-    desc: "L'ansia da studio sta logorando un'intera generazione: ZenPlanner è un'agenda intelligente con AI che combatte il burnout, adattando i tuoi piani ai tuoi reali cali di energia e stress.",
+    desc: "Il planner perfetto per il tuo studio, il tuo stress non sarà più un problema.",
     github: "https://github.com/KekkoCoppola/ZenPlanner",
     link: "https://kekkocoppola.github.io/ZenPlanner/",
     images: {
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     num: "08",
     cat: "(Personale)",
     name: "Bouncical",
-    desc: "Ho tradotto la fisica in musica: Bouncical è il mio sandbox ipnotico dove ogni geometria che disegni diventa uno strumento e ogni rimbalzo di sfera genera una nota ASMR.",
+    desc: "La fisica che diventa musica.",
     github: "https://github.com/KekkoCoppola/Bouncical",
     link: "https://kekkocoppola.github.io/Bouncical",
     images: {
