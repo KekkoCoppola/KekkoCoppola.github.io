@@ -1,14 +1,26 @@
 import React from 'react';
 import FadeIn from '../animations/FadeIn';
+import Lanyard from '../ui/Lanyard';
 
 export default function ContactSection() {
   return (
     <section id="contact" className="bg-[#0C0C0C] text-[#D7E2EA] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32 w-full relative z-40 flex flex-col items-center">
-      <FadeIn delay={0} y={40} className="mb-12 sm:mb-16">
+      <FadeIn delay={0} y={40} className="mb-4 sm:mb-6">
         <h2 className="hero-heading font-black uppercase text-center text-[clamp(2.5rem,10vw,120px)] leading-[0.85] pb-4">
           Contattami
         </h2>
       </FadeIn>
+
+      {/* Lanyard card — front: avatar, back: Kekko Coppola */}
+      <div className="w-full max-w-3xl mx-auto">
+        <Lanyard
+          position={[0, 0, 20]}
+          gravity={[0, -40, 0]}
+          frontImage="/avatar.png"
+          backImage="/lanyard_back.png"
+          imageFit="cover"
+        />
+      </div>
 
       <div className="max-w-4xl mx-auto flex flex-col items-center w-full">
         <FadeIn delay={0.15} y={30} className="w-full text-center mb-16 flex flex-col items-center">

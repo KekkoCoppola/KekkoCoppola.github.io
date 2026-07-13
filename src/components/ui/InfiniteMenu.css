@@ -162,19 +162,22 @@
   }
 }
 
-/* On mobile: re-show title and description centered above the globe */
+/* On mobile: title in the green zone (top), description in the red zone (bottom) */
 @media (max-width: 768px) {
   .face-title,
   .face-description {
     display: block;
     left: 50%;
     right: auto;
+    top: auto;
     text-align: center;
   }
 
+  /* GREEN ZONE — above the globe */
   .face-title {
-    top: 22%;
-    font-size: 1.8rem;
+    top: 4%;
+    bottom: auto;
+    font-size: 1.6rem;
   }
 
   .face-title.active {
@@ -185,9 +188,11 @@
     transform: translateX(-50%);
   }
 
+  /* RED ZONE — below the action button, above the tutorial */
   .face-description {
-    top: 36%;
-    font-size: 0.95rem;
+    top: auto;
+    bottom: 5.5em;
+    font-size: 0.9rem;
     max-width: 80%;
   }
 
@@ -197,5 +202,12 @@
 
   .face-description.inactive {
     transform: translateX(-50%);
+  }
+
+  /* Push tutorial to very bottom on mobile so it doesn't clash */
+  .drag-tutorial {
+    bottom: 0.5em;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
   }
 }
