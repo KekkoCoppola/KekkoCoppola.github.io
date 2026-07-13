@@ -206,7 +206,7 @@
 
   /* Button at sphere's lower edge — same visual spot as on large screens */
   .action-button.active {
-    bottom: 38%;
+    bottom: 28%;
   }
 
   .action-button.inactive {
