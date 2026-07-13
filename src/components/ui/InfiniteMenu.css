@@ -161,3 +161,41 @@
     display: none;
   }
 }
+
+/* On mobile: re-show title and description centered above the globe */
+@media (max-width: 768px) {
+  .face-title,
+  .face-description {
+    display: block;
+    left: 50%;
+    right: auto;
+    text-align: center;
+  }
+
+  .face-title {
+    top: 22%;
+    font-size: 1.8rem;
+  }
+
+  .face-title.active {
+    transform: translateX(-50%);
+  }
+
+  .face-title.inactive {
+    transform: translateX(-50%);
+  }
+
+  .face-description {
+    top: 36%;
+    font-size: 0.95rem;
+    max-width: 80%;
+  }
+
+  .face-description.active {
+    transform: translateX(-50%);
+  }
+
+  .face-description.inactive {
+    transform: translateX(-50%);
+  }
+}
